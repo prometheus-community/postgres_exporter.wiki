@@ -39,3 +39,14 @@ metric_name:
 ```
 
 Metrics use the format defined here: https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/postgres_exporter.go#L69C1-L75
+
+
+Usage must be one of these values: https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/postgres_exporter.go#L32-L51
+
+* DISCARD ignores a column
+* LABEL identifies a column as a label
+* COUNTER identifies a column as a counter
+* GAUGE identifies a column as a gauge
+* MAPPEDMETRIC identifies a column as a mapping of text values
+* DURATION identifies a column as a text duration (and converted to milliseconds)
+* HISTOGRAM identifies a column as a histogram
