@@ -40,6 +40,11 @@ metric_name:
 
 Metrics use the format defined here: https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/postgres_exporter.go#L69C1-L75
 
+* usage: string
+* description: string
+* metric_mapping: `map[string]float64`, Optional column mapping for MAPPEDMETRIC
+* pg_version:  Semantic version ranges which are supported. Unsupported columns are not queried (internally converted to DISCARD).
+
 
 Usage must be one of these values: https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/postgres_exporter.go#L32-L51
 
