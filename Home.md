@@ -22,7 +22,7 @@ You can have the exporter run custom queries by setting the `PG_EXPORTER_EXTEND_
 
 When specifying queries.yml, use the following format as defined here: 
 
-https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/postgres_exporter.go#L70-L75
+https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/queries.go#L26-L32
 
 ```yaml
 metric_name:
