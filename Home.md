@@ -1,6 +1,6 @@
 Welcome to the postgres_exporter wiki!
 
-Sample queries for grafana from postgres_exporter that might be useful:
+Sample queries for Grafana from postgres_exporter that might be useful:
 
 You will want to update to your filters (inside {}).
 
@@ -14,3 +14,28 @@ You will want to update to your filters (inside {}).
 
     disk reads per sec by database: rate(pg_stat_database_blks_read{instance="proddb"}[5m])
     legend_format: {{datname}}
+
+
+## Custom Queries
+
+You can have the exporter run custom queries by setting the `PG_EXPORTER_EXTEND_QUERY_PATH` environment variable and pointing it to a `.yaml` file.
+
+When specifying queries.yml, use the following format as defined here: 
+
+https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/postgres_exporter.go#L70-L75
+
+```yaml
+metric_name:
+  master: true # (optional)
+  cache_seconds: 30 # (optional)
+  query: "SELECT metric_1, metric_2 FROM table"
+  metrics:
+    - metric_1:
+        usage: "LABEL"
+        description: "Metric 1 description"
+    - metric_2:
+        usage: "GAUGE"
+        description: "Metric 2 description"
+```
+
+Metrics use the format defined here: https://github.com/prometheus-community/postgres_exporter/blob/2a5692c0283fddf96e776cc73c2fc0d5caed1af6/cmd/postgres_exporter/postgres_exporter.go#L69C1-L75
